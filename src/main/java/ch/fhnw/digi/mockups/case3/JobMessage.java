@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 public class JobMessage {
 
 	public enum JobType {
-		Maintanence, Repair
+		Maintenance, Repair
 	}
 
 	private String jobnumber;
