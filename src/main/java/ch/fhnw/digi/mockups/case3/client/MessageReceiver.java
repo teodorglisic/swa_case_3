@@ -86,17 +86,20 @@ public class MessageReceiver {
 
         final String correlationID = counter + "_message";
 
-        jmsTemplate.convertAndSend("jobPosting_test", message, m -> {
+        jmsTemplate.convertAndSend("newJobPostings", message, m -> {
             m.setStringProperty("someHeaderField", "someImportantValue");
             m.setStringProperty("region", message.getRegion());
+            m.setStringProperty("jobType", message.getType().toString());
             m.setJMSCorrelationID(correlationID);
             return m;
         });
 
+        LOGGER.info("Job posted to topic newJobPostings with region " + message.getRegion() + " and jobtype " + message.getType().toString() + " !");
+
         counter++;
     }
 
-    @JmsListener(destination = "jobPosting_test", containerFactory = "topicFactory", selector = "region = 'Basel'")
+    @JmsListener(destination = "newJobPostings", containerFactory = "topicFactory", selector = "region IN ('Basel', 'Bern', 'Pratteln') AND jobType = 'Maintenance'")
     public void receiveMessage(JobMessage jobMessage) {
 
         LOGGER.info("Neuer Job für Region Basel empfangen: " + jobMessage.getJobnumber());
@@ -127,7 +130,7 @@ public class MessageReceiver {
     private JobMessage createRandomJob() {
 
         Random random = new Random();
-        String[] regions = {"Zürich", "Bern", "Basel", "Genf", "Luzern"};
+        String[] regions = {"Zürich", "Bern", "Basel", "Genf", "Luzern", "Aarau", "Olten", "Solothurn", "Oensingen", "Liestal", "Pratteln"};
         String[] descriptions = {"Heizung defekt", "Netzwerkausfall", "Routinewartung", "Teileersatz"};
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
 
