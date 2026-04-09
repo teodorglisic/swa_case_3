@@ -29,12 +29,12 @@ public class MessageSender {
         JobRequestMessage requestMessage = new JobRequestMessage();
 
         requestMessage.setJobnumber(job.getJobnumber());
-        requestMessage.setRequestingEmployee("Mitarbeiter_Basel");
+        requestMessage.setRequestingEmployee("Mitarbeiter_A");
 
         jmsTemplate.setPubSubDomain(false);
         jmsTemplate.setMessageConverter(jacksonJmsMessageConverter);
 
-        jmsTemplate.convertAndSend("jobRequestsByEmployees", requestMessage);
+        jmsTemplate.convertAndSend("dispo.jobs.requestAssignment", requestMessage);
 		
 
 
